@@ -1,0 +1,38 @@
+using Microsoft.Maui.Controls;
+using System.Threading.Tasks;
+
+namespace StreetCodeStore.Views
+{
+    public partial class SplashPage : ContentPage
+    {
+        public SplashPage()
+        {
+            InitializeComponent();
+            StartAnimation();
+        }
+
+        private async void StartAnimation()
+        {
+            // Pulse animation for logo (fade + scale)
+            _ = AnimateLogo();
+
+            // Progress bar animation
+            var animation = new Animation(v => ProgressBar.WidthRequest = v, 0, 250);
+            animation.Commit(this, "ProgressBarGrow", length: 3000, easing: Easing.CubicInOut);
+            await Task.Delay(3000);
+
+            // Navigate to login
+            await Navigation.PushAsync(new LoginPage());
+            Navigation.RemovePage(this);
+        }
+
+        private async Task AnimateLogo()
+        {
+            while (true)
+            {
+                await LogoLabel.FadeTo(0.6, 1000);
+                await LogoLabel.FadeTo(1.0, 1000);
+            }
+        }
+    }
+}
